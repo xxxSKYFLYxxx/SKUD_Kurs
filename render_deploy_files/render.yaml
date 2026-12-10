@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: skud-access-control
+    runtime: docker
+    plan: free
+    healthCheckPath: /login.php
+    autoDeploy: true

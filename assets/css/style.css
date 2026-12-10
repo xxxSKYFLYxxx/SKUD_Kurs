@@ -1,0 +1,731 @@
+/* Стили системы электронного доступа (СКУД) */
+
+:root {
+    --header-width: 260px;
+    --header-bg: #1c2128;
+    --header-border: #2d333b;
+    --header-text: #c9d1d9;
+    --header-muted: #8b949e;
+    --header-hover: #262c36;
+    --header-active-bg: #2b333e;
+    --header-accent: #3b82f6;
+
+    --bg-page: #f3f5f8;
+    --bg-card: #ffffff;
+    --border: #d8dee4;
+    --border-soft: #eaeef2;
+    --text-primary: #1f2328;
+    --text-secondary: #59636e;
+
+    --ok-bg: #e6f4ea;
+    --ok-text: #137333;
+    --ok-border: #b7dfc2;
+
+    --deny-bg: #fce8e6;
+    --deny-text: #b3261e;
+    --deny-border: #f2b8b5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body.app-body {
+    margin: 0;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.mono {
+    font-family: Consolas, "SFMono-Regular", Menlo, monospace;
+}
+
+/* ---------------------------------------------------------------------
+   Макет и вертикальный левый <header> на всю высоту окна (100vh)
+   --------------------------------------------------------------------- */
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.side-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--header-width);
+    height: 100vh;
+    background-color: var(--header-bg);
+    color: var(--header-text);
+    border-right: 1px solid var(--header-border);
+    display: flex;
+    flex-direction: column;
+    z-index: 1040;
+    transition: transform 0.2s ease;
+}
+
+.side-brand {
+    padding: 1.25rem 1.25rem 1.1rem;
+    border-bottom: 1px solid var(--header-border);
+}
+
+.side-brand-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: #ffffff;
+}
+
+.side-brand-link i {
+    font-size: 1.45rem;
+    color: #93c5fd;
+    flex-shrink: 0;
+}
+
+.side-brand-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1.15;
+}
+
+.side-brand-sub {
+    font-size: 0.75rem;
+    color: var(--header-muted);
+    margin-top: 2px;
+}
+
+.side-nav {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 1rem 0.75rem;
+}
+
+.side-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.side-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: 5px;
+    color: var(--header-text);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-left: 3px solid transparent;
+}
+
+.side-nav-link i {
+    font-size: 1rem;
+    color: var(--header-muted);
+    width: 18px;
+    text-align: center;
+}
+
+.side-nav-link:hover {
+    background-color: var(--header-hover);
+    color: #ffffff;
+}
+
+.side-nav-link:hover i {
+    color: #e6edf3;
+}
+
+.side-nav-link.active {
+    background-color: var(--header-active-bg);
+    color: #ffffff;
+    font-weight: 600;
+    border-left-color: var(--header-accent);
+}
+
+.side-nav-link.active i {
+    color: #93c5fd;
+}
+
+/* Блок текущего пользователя в нижней части левого header */
+.side-user {
+    padding: 1.1rem 1.15rem 1.15rem;
+    border-top: 1px solid var(--header-border);
+    background-color: #161b22;
+}
+
+.side-user-name {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #f0f6fc;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.side-user-role {
+    font-size: 0.76rem;
+    color: var(--header-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 2px;
+    margin-bottom: 0.75rem;
+}
+
+.side-user-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.9rem;
+}
+
+.side-card-id {
+    font-family: Consolas, "SFMono-Regular", Menlo, monospace;
+    font-size: 0.75rem;
+    color: #e6edf3;
+    background-color: #262c36;
+    border: 1px solid #373e47;
+    padding: 0.22rem 0.5rem;
+    border-radius: 4px;
+    line-height: 1.2;
+}
+
+.side-logout {
+    color: #c9d1d9;
+    border: 1px solid #373e47;
+    background-color: transparent;
+    font-size: 0.84rem;
+    padding: 0.42rem 0.75rem;
+}
+
+.side-logout:hover {
+    background-color: #30363d;
+    border-color: #484f58;
+    color: #ffffff;
+}
+
+/* ---------------------------------------------------------------------
+   Рабочая область
+   --------------------------------------------------------------------- */
+.app-main {
+    margin-left: var(--header-width);
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.page-head {
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    padding: 1.05rem 1.75rem;
+}
+
+.page-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0;
+    color: var(--text-primary);
+}
+
+.page-body {
+    flex: 1 1 auto;
+    padding: 1.5rem 1.75rem;
+}
+
+/* ---------------------------------------------------------------------
+   Панели, метрики и таблицы
+   --------------------------------------------------------------------- */
+.box {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.box-header {
+    padding: 0.85rem 1.2rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.box-body {
+    padding: 1.2rem;
+}
+
+.box-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 0;
+    color: var(--text-primary);
+}
+
+.filter-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border-soft);
+}
+
+.stat-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.05rem 1.2rem;
+    height: 100%;
+}
+
+.stat-label {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.35rem;
+}
+
+.stat-value {
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--text-primary);
+}
+
+.stat-note {
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+    margin-top: 0.35rem;
+}
+
+.box-header {
+    min-height: 54px;
+}
+
+.data-table {
+    margin-bottom: 0;
+}
+
+.data-table thead th {
+    background-color: #f8f9fb;
+    color: var(--text-secondary);
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 1.05rem;
+    vertical-align: middle;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.data-table tbody td {
+    padding: 0.8rem 1.05rem;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--border-soft);
+}
+
+.data-table thead th.text-center,
+.data-table tbody td.text-center {
+    text-align: center;
+}
+
+.data-table thead th.text-end,
+.data-table tbody td.text-end {
+    text-align: right;
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Компактные таблицы на обзорной странице */
+.data-table-compact thead th {
+    padding: 0.72rem 0.75rem;
+}
+
+.data-table-compact tbody td {
+    padding: 0.75rem 0.75rem;
+}
+
+.data-table-compact thead th:first-child,
+.data-table-compact tbody td:first-child {
+    padding-left: 1.1rem;
+}
+
+.data-table-compact thead th:last-child,
+.data-table-compact tbody td:last-child {
+    padding-right: 1.1rem;
+}
+
+.col-compact {
+    width: 1%;
+    white-space: nowrap;
+}
+
+.col-icon-btn {
+    width: 1%;
+    white-space: nowrap;
+    padding-left: 0.25rem !important;
+}
+
+/* Компактная колонка времени и даты */
+.dt-compact {
+    display: inline-flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+
+.dt-top {
+    font-size: 0.81rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.dt-sub {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+/* ---------------------------------------------------------------------
+   Статусы, уровни допуска и типы объектов
+   --------------------------------------------------------------------- */
+.lvl-tag {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.22rem 0.52rem;
+    border-radius: 4px;
+    line-height: 1.2;
+    white-space: nowrap;
+    border: 1px solid transparent;
+}
+
+.lvl-secondary { background-color: #eef1f5; color: #3d4752; border-color: #d0d7de; }
+.lvl-primary   { background-color: #e8f1fc; color: #1a56db; border-color: #bdd6f7; }
+.lvl-warning   { background-color: #fdf3dc; color: #9a5b00; border-color: #ebd094; }
+.lvl-purple    { background-color: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; }
+.lvl-info      { background-color: #e4f4f8; color: #0e6478; border-color: #b3dfe9; }
+.lvl-dark      { background-color: #2d333b; color: #f0f6fc; border-color: #444c56; }
+
+.state-tag {
+    display: inline-block;
+    min-width: 86px;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.22rem 0.58rem;
+    border-radius: 4px;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.state-ok {
+    background-color: var(--ok-bg);
+    color: var(--ok-text);
+    border: 1px solid var(--ok-border);
+}
+
+.state-deny {
+    background-color: var(--deny-bg);
+    color: var(--deny-text);
+    border: 1px solid var(--deny-border);
+}
+
+.type-tag {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 500;
+    padding: 0.18rem 0.5rem;
+    border-radius: 4px;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.type-zone {
+    background-color: #f3f5f8;
+    color: #3d4752;
+    border: 1px solid #d0d7de;
+}
+
+.type-resource {
+    background-color: #eef4fc;
+    color: #244f8f;
+    border: 1px solid #c7daf5;
+}
+
+/* ---------------------------------------------------------------------
+   Системные уведомления (flash-алерты)
+   --------------------------------------------------------------------- */
+.app-alert {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.25rem;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    line-height: 1.4;
+}
+
+.app-alert-text {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+}
+
+.app-alert .btn-close {
+    position: static;
+    padding: 0.25rem;
+    margin: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    background-size: 0.75rem;
+    flex-shrink: 0;
+    opacity: 0.65;
+}
+
+.app-alert .btn-close:hover {
+    opacity: 1;
+}
+
+/* ---------------------------------------------------------------------
+   Симулятор проверки доступа
+   --------------------------------------------------------------------- */
+.verdict-card {
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    border-left-width: 4px;
+    overflow: hidden;
+}
+
+.verdict-ok {
+    background-color: #f3faf5;
+    border-color: var(--ok-border);
+    border-left-color: #137333;
+}
+
+.verdict-deny {
+    background-color: #fef5f4;
+    border-color: var(--deny-border);
+    border-left-color: #b3261e;
+}
+
+.verdict-top {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1rem 1.2rem;
+}
+
+.verdict-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.verdict-ok .verdict-icon   { background-color: #137333; color: #ffffff; }
+.verdict-deny .verdict-icon { background-color: #b3261e; color: #ffffff; }
+
+.verdict-heading {
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+}
+
+.verdict-ok .verdict-heading   { color: #0d4b22; }
+.verdict-deny .verdict-heading { color: #7c1813; }
+
+.verdict-reason {
+    font-size: 0.86rem;
+    color: var(--text-primary);
+    margin-top: 3px;
+}
+
+.verdict-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding: 0.7rem 1.2rem;
+    background-color: rgba(255, 255, 255, 0.7);
+    border-top: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+.verdict-meta-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+    margin-bottom: 2px;
+}
+
+.verdict-meta-value {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.check-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.check-step {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-soft);
+    border-radius: 6px;
+    background-color: #fafbfc;
+}
+
+.check-step.step-ok {
+    border-color: var(--ok-border);
+    background-color: #f5fbf7;
+}
+
+.check-step.step-fail {
+    border-color: var(--deny-border);
+    background-color: #fdf6f6;
+}
+
+.step-mark {
+    width: 26px;
+    height: 26px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.88rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.step-body {
+    min-width: 0;
+}
+
+.step-title {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.3;
+}
+
+.step-detail {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin-top: 2px;
+    line-height: 1.35;
+}
+
+.step-ok .step-mark   { background-color: #137333; color: #ffffff; }
+.step-fail .step-mark { background-color: #b3261e; color: #ffffff; }
+.step-skip .step-mark { background-color: #d0d7de; color: #4b5563; }
+
+/* ---------------------------------------------------------------------
+   Страница авторизации (login.php)
+   --------------------------------------------------------------------- */
+body.login-body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-page);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.75rem 1.85rem;
+}
+
+.login-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 0;
+    color: var(--text-primary);
+}
+
+/* ---------------------------------------------------------------------
+   Адаптивность
+   --------------------------------------------------------------------- */
+.mobile-bar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background-color: var(--header-bg);
+    border-bottom: 1px solid var(--header-border);
+    padding: 0.7rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.45);
+    z-index: 1035;
+}
+
+.sidebar-backdrop.show {
+    display: block;
+}
+
+@media (max-width: 575.98px) {
+    .verdict-meta {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .side-header {
+        transform: translateX(-100%);
+    }
+    .side-header.open {
+        transform: translateX(0);
+    }
+    .app-main {
+        margin-left: 0;
+    }
+    .page-head,
+    .page-body {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}

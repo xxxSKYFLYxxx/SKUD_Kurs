@@ -1,0 +1,8 @@
+php.8.3/
+database/access_system.sqlite
+start_server.bat
+.git/
+.gitignore
+.vscode/
+*.docx
+*.zip

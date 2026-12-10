@@ -1,0 +1,11 @@
+DirectoryIndex index.php
+Options -Indexes
+
+<FilesMatch "\.(sqlite|sqlite3|db|sql|bat|md|log|yml|yaml|env)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(config|database|includes|php\.8\.3)(/|$) - [F,L]
+</IfModule>

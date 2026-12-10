@@ -1,0 +1,11 @@
+# Локальная Windows-сборка PHP (не загружать в GitHub и Render)
+php.8.3/
+
+# Локальный файл БД SQLite (создаётся автоматически из seed_data.php)
+database/access_system.sqlite
+
+# Служебные файлы IDE и ОС
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

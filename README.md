@@ -15,20 +15,6 @@
 * **Backend:** PHP 8+, PDO, SQLite 3 (`database/access_system.sqlite`).
 * **Frontend:** HTML5, Bootstrap 5.3, Bootstrap Icons (CDN), `assets/css/style.css`, `assets/js/app.js`.
 
-## Запуск на Windows
-
-1. Распакуйте проект в рабочую папку.
-2. Убедитесь, что в `php.ini` раскомментированы строки:
-   ```ini
-   extension_dir = "ext"
-   extension=pdo_sqlite
-   extension=mbstring
-   ```
-3. Запустите `start_server.bat` или выполните в PowerShell `php -S localhost:8000`.
-4. Откройте в браузере `http://localhost:8000`.
-
-> При обновлении поверх старой базы удалите `database/access_system.sqlite` или выполните `php database/init_db.php`, чтобы пересоздать таблицы и загрузить полный набор тестовых данных (14 сотрудников, 9 объектов, 19 событий).
-
 ## Тестовые учетные записи
 
 ### Доступ к веб-панели СКУД (L3-L4)
